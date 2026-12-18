@@ -1,7 +1,7 @@
 //
 //  TOActionSheet.h
 //
-//  Copyright 2015-2019 Timothy Oliver. All rights reserved.
+//  Copyright 2015-2026 Timothy Oliver. All rights reserved.
 //
 //  Permission is hereby granted, free of charge, to any person obtaining a copy
 //  of this software and associated documentation files (the "Software"), to
@@ -22,6 +22,8 @@
 
 #import <UIKit/UIKit.h>
 
+NS_ASSUME_NONNULL_BEGIN
+
 typedef NS_ENUM(NSInteger, TOActionSheetStyle) {
     TOActionSheetStyleLight,
     TOActionSheetStyleDark
@@ -38,12 +40,12 @@ typedef NS_ENUM(NSInteger, TOActionSheetContentStyle) {
 /**
  The title text that will appear at the top of the action sheet.
  */
-@property (nonatomic, strong) NSString *title;
+@property (nonatomic, copy, nullable) NSString *title;
 
 /**
  A custom view that will appear along the top of the action sheet.
  */
-@property (nonatomic, strong) UIView *headerView;
+@property (nonatomic, strong, nullable) UIView *headerView;
 
 /**
  The default style of this action sheet; whether light or dark.
@@ -51,7 +53,7 @@ typedef NS_ENUM(NSInteger, TOActionSheetContentStyle) {
 @property (nonatomic, assign) TOActionSheetStyle style UI_APPEARANCE_SELECTOR;
 
 /**
- The content style of this action sheet; whether default, left or right.
+ The alignment of the button titles (and icons) in this action sheet; whether centered (default), left or right aligned.
  */
 @property (nonatomic, assign) TOActionSheetContentStyle contentstyle;
 
@@ -83,12 +85,12 @@ Optionally, the text for the 'Cancel' button.
 /**
  Optionally, a block that will be executed when the ActionSheet is dismissed.
  */
-@property (nonatomic, copy) void (^actionSheetDismissedBlock)(void);
+@property (nonatomic, copy, nullable) void (^actionSheetDismissedBlock)(void);
 
 /**
  Optionally, a block that will be executed when the 'Cancel' button is tapped.
  */
-@property (nonatomic, copy) void (^cancelButtonTappedBlock)(void);
+@property (nonatomic, copy, nullable) void (^cancelButtonTappedBlock)(void);
 
 /**
  The font used for all of the buttons (minus the cancel button).
@@ -111,12 +113,12 @@ Optionally, the text for the 'Cancel' button.
 @property (nonatomic, strong) UIColor *buttonTextColor UI_APPEARANCE_SELECTOR;
 
 /**
- The text color of buttons when tapped.
+ The background color of standard buttons when tapped.
  */
 @property (nonatomic, strong) UIColor *buttonTappedBackgroundColor UI_APPEARANCE_SELECTOR;
 
 /**
- The text color for each standard button.
+ The text color of standard buttons when tapped.
  */
 @property (nonatomic, strong) UIColor *buttonTappedTextColor UI_APPEARANCE_SELECTOR;
 
@@ -136,12 +138,12 @@ Optionally, the text for the 'Cancel' button.
 @property (nonatomic, strong) UIColor *cancelButtonTextColor UI_APPEARANCE_SELECTOR;
 
 /**
- The background color of the cancel button.
+ The background color of the cancel button when tapped.
  */
 @property (nonatomic, strong) UIColor *cancelButtonTappedBackgroundColor UI_APPEARANCE_SELECTOR;
 
 /**
- The text color of the cancel button.
+ The text color of the cancel button when tapped.
  */
 @property (nonatomic, strong) UIColor *cancelButtonTappedTextColor UI_APPEARANCE_SELECTOR;
 
@@ -151,17 +153,17 @@ Optionally, the text for the 'Cancel' button.
 @property (nonatomic, strong) UIColor *destructiveButtonBackgroundColor UI_APPEARANCE_SELECTOR;
 
 /**
- The background color of the destructive button.
+ The text color of the destructive button.
  */
 @property (nonatomic, strong) UIColor *destructiveButtonTextColor UI_APPEARANCE_SELECTOR;
 
 /**
- The background color of the destructive button.
+ The background color of the destructive button when tapped.
  */
 @property (nonatomic, strong) UIColor *destructiveButtonTappedBackgroundColor UI_APPEARANCE_SELECTOR;
 
 /**
- The background color of the destructive button.
+ The text color of the destructive button when tapped.
  */
 @property (nonatomic, strong) UIColor *destructiveButtonTappedTextColor UI_APPEARANCE_SELECTOR;
 
@@ -171,7 +173,7 @@ Optionally, the text for the 'Cancel' button.
 @property (nonatomic, strong) UIColor *headerBackgroundColor UI_APPEARANCE_SELECTOR;
 
 /**
- The background of the label in the title (Defaults to the button default color)
+ The text color of the title label in the header.
  */
 @property (nonatomic, strong) UIColor *titleColor UI_APPEARANCE_SELECTOR;
 
@@ -192,31 +194,65 @@ Optionally, the text for the 'Cancel' button.
  
  @param title The title to display in the header view
  */
-- (instancetype)initWithTitle:(NSString *)title;
+- (instancetype)initWithTitle:(nullable NSString *)title;
 
 /**
  Create a new instance of an action sheet with a custom view for the header
  
  @param headerView The view to display in the action sheet header
  */
-- (instancetype)initWithHeaderView:(UIView *)headerView;
+- (instancetype)initWithHeaderView:(nullable UIView *)headerView;
 
 /**
- Add a standard button to the action sheet.
+ Add a standard button to the end of the action sheet.
+
+ @param title The title to display in the button
+ @param icon An optional icon, rendered as a template image tinted with the button's text color
+ @param tappedBlock A block that will be executed when the button is tapped
+ */
+- (void)addButtonWithTitle:(NSString *)title icon:(nullable UIImage *)icon tappedBlock:(void (^)(void))tappedBlock;
+
+/**
+ Add a standard button to the end of the action sheet.
+
  @param title The title to display in the button
  @param tappedBlock A block that will be executed when the button is tapped
  */
-- (void)addButtonWithTitle:(NSString *)title icon:(UIImage *)icon tappedBlock:(void (^)(void))tappedBlock;
 - (void)addButtonWithTitle:(NSString *)title tappedBlock:(void (^)(void))tappedBlock;
+
+/**
+ Insert a standard button at a specific position in the action sheet.
+
+ @param title The title to display in the button
+ @param index The position at which to insert the button
+ @param tappedBlock A block that will be executed when the button is tapped
+ */
 - (void)addButtonWithTitle:(NSString *)title atIndex:(NSInteger)index tappedBlock:(void (^)(void))tappedBlock;
+
+/**
+ Remove the standard button at the specified position.
+ */
 - (void)removeButtonAtIndex:(NSInteger)index;
 
+/**
+ Set the destructive button, displayed below the standard buttons. Replaces any existing destructive button.
+ */
 - (void)addDestructiveButtonWithTitle:(NSString *)title tappedBlock:(void (^)(void))tappedBlock;
-- (void)addDestructiveButtonWithTitle:(NSString *)title icon:(UIImage *)icon tappedBlock:(void (^)(void))tappedBlock;
+- (void)addDestructiveButtonWithTitle:(NSString *)title icon:(nullable UIImage *)icon tappedBlock:(void (^)(void))tappedBlock;
+
+/**
+ Remove the destructive button.
+ */
 - (void)removeDestructiveButton;
 
+/**
+ Present the action sheet. In regular size classes, it is displayed as a popover pointing at the
+ supplied target; in compact size classes, it slides up from the bottom of `view`.
+ */
 - (void)showFromRect:(CGRect)rect inView:(UIView *)view;
 - (void)showFromView:(UIView *)fromView inView:(UIView *)view;
 - (void)showFromBarButtonItem:(UIBarButtonItem *)barButtonItem inView:(UIView *)view;
 
 @end
+
+NS_ASSUME_NONNULL_END

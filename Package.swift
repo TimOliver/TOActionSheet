@@ -18,7 +18,7 @@ let package = Package(
             name: "TOActionSheet",
             path: "TOActionSheet",
             resources: [.process("Resources")],
-            publicHeadersPath: "include"
+            publicHeadersPath: "."
         ),
         .testTarget(
             name: "TOActionSheetTests",

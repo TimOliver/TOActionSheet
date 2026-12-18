@@ -5,7 +5,7 @@
 //
 
 #import <XCTest/XCTest.h>
-#import <TOActionSheet/TOActionSheet.h>
+@import TOActionSheet;
 
 // Expose some internals so layout state can be verified.
 @interface TOActionSheet (Testing)

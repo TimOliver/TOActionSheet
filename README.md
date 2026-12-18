@@ -10,15 +10,50 @@ Unlike `UIActionSheet`, it can be very heavily re-themed, and avoids the delegat
 
 ## Features
 * Pre-defined light and dark themes.
-* Every colour is editable, and subscribes to `UIAppearence`.
+* Every colour is editable, and subscribes to `UIAppearance`.
 * A custom header view may be specified as the top element.
 * Plays a bubbly pop-up animation.
 * Button callback is provided via blocks.
-* Subscribes to sudden trait collection changes, such as split screen on iPad Air 2.
+* Adapts to size changes, such as rotation, Split View and Stage Manager on iPad.
 
+
+## Installation
+
+### Swift Package Manager
+In Xcode, choose **File > Add Package Dependencies…** and enter:
+
+```
+https://github.com/TimOliver/TOActionSheet.git
+```
+
+Or add it to your `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/TimOliver/TOActionSheet.git", from: "2.0.0")
+]
+```
+
+Then import it with `import TOActionSheet` in Swift, or `@import TOActionSheet;` / `#import <TOActionSheet/TOActionSheet.h>` in Objective-C.
+
+### Manually
+Copy the `TOActionSheet` folder into your project.
+
+## Usage
+
+```objc
+TOActionSheet *actionSheet = [[TOActionSheet alloc] initWithTitle:@"Are you sure?"];
+[actionSheet addButtonWithTitle:@"Do the thing" tappedBlock:^{
+    NSLog(@"Done!");
+}];
+[actionSheet addDestructiveButtonWithTitle:@"Delete the thing" tappedBlock:^{
+    NSLog(@"Deleted!");
+}];
+[actionSheet showFromView:sender inView:self.view];
+```
 
 ## Technical Requirements
-iOS 7.0 or above.
+iOS 15.0 or above.
 
 
 ## License

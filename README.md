@@ -34,7 +34,7 @@ dependencies: [
 ]
 ```
 
-Then import it with `import TOActionSheet` in Swift, or `@import TOActionSheet;` / `#import <TOActionSheet/TOActionSheet.h>` in Objective-C.
+Then import it with `import TOActionSheet` in Swift, or `@import TOActionSheet;` in Objective-C.
 
 ### Manually
 Copy the `TOActionSheet` folder into your project.

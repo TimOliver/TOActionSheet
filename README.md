@@ -2,7 +2,8 @@
 
 ![TOActionSheet](screenshot.jpg)
 
-[![Beerpay](https://beerpay.io/TimOliver/TOActionSheet/badge.svg?style=flat)](https://beerpay.io/TimOliver/TOActionSheet)
+[![CI](https://github.com/TimOliver/TOActionSheet/workflows/CI/badge.svg)](https://github.com/TimOliver/TOActionSheet/actions?query=workflow%3ACI)
+[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/TimOliver/TOActionSheet/master/LICENSE)
 [![PayPal](https://img.shields.io/badge/paypal-donate-blue.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=M4RKULAVKV7K8)
 
 `TOActionSheet` is an iOS UI control providing a modal prompt control, similar to `UIActionSheet`. 

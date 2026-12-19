@@ -31,7 +31,7 @@ Or add it to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/TimOliver/TOActionSheet.git", from: "2.0.0")
+    .package(url: "https://github.com/TimOliver/TOActionSheet.git", from: "1.1.0")
 ]
 ```
 
@@ -59,4 +59,4 @@ iOS 15.0 or above.
 
 ## License
 
-`TOActionSheet` is licensed under the MIT License, please see the LICENSE file. ![analytics](https://ga-beacon.appspot.com/UA-5643664-16/TOActionSheet/README.md?pixel)
+`TOActionSheet` is licensed under the MIT License, please see the LICENSE file.
